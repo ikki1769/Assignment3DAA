@@ -5,6 +5,7 @@ import dev.insomny.kruskal.algorithms.*;
 import dev.insomny.kruskal.io.*;
 import dev.insomny.kruskal.models.*;
 import java.util.*;
+import dev.insomny.kruskal.visualization.GraphVisualizer;
 
 public class MSTSolver {
 
@@ -19,7 +20,9 @@ public class MSTSolver {
             CsvWriter csvWriter = new CsvWriter("results.csv");
 
             for (String inputFile : inputFiles) {
-                String outputFile = inputFile.replace(".json", "_output.json");
+                String outputFile = inputFile
+                        .replace("src/main/resources/", "")
+                        .replace(".json", "_output.json");
                 processFile(inputFile, outputFile, csvWriter);
             }
 
@@ -95,6 +98,26 @@ public class MSTSolver {
                     ", time: " + primResult.getExecutionTimeMs() + " ms");
             System.out.println("Kruskal operations: " + kruskalResult.getOperationCount() +
                     ", time: " + kruskalResult.getExecutionTimeMs() + " ms");
+            if (graph.getVertexCount() <= 30) {
+                try {
+                    GraphVisualizer.saveVisualization(
+                            graph,
+                            primResult.getEdges(),
+                            "Prim MST (Graph " + data.getId() + ")",
+                            "graph_" + data.getId() + "_prim.png"
+                    );
+
+                    GraphVisualizer.saveVisualization(
+                            graph,
+                            kruskalResult.getEdges(),
+                            "Kruskal MST (Graph " + data.getId() + ")",
+                            "graph_" + data.getId() + "_kruskal.png"
+                    );
+
+                } catch (Exception e) {
+                    System.err.println("Error saving visualization for graph " + data.getId() + ": " + e.getMessage());
+                }
+            }
 
             // Write to CSV
             csvWriter.writeResult(data.getId(), "Prim",

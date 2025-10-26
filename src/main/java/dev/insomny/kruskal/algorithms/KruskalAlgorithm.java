@@ -45,9 +45,8 @@ public class KruskalAlgorithm {
                 }
             }
         }
-
         long endTime = System.nanoTime();
-        long time = (endTime - startTime) / 1_000_000;
+        double time = (endTime - startTime) / 1_000_000.0;
 
         int cost = 0;
         for (Edge e : mst) {
@@ -101,9 +100,9 @@ public class KruskalAlgorithm {
         private List<Edge> edges;
         private int totalCost;
         private int operationCount;
-        private long executionTimeMs;
+        private double executionTimeMs;
 
-        public MSTResult(List<Edge> edges, int totalCost, int operationCount, long executionTimeMs) {
+        public MSTResult(List<Edge> edges, int totalCost, int operationCount, double executionTimeMs) {
             this.edges = edges;
             this.totalCost = totalCost;
             this.operationCount = operationCount;
@@ -122,7 +121,7 @@ public class KruskalAlgorithm {
             return operationCount;
         }
 
-        public long getExecutionTimeMs() {
+        public double getExecutionTimeMs() {
             return executionTimeMs;
         }
     }
